@@ -59,19 +59,19 @@
 ### 2. Loonboon（13 个世界）
 | 世界 | 音乐原作者 | 原链接 |
 | :--- | :--- | :--- |
-| 神秘埃及 | 麻酥糖4309 | [BV1Hq4y1o7BH](https://www.bilibili.com/video/BV1Hq4y1o7BH) |
-| 海盗港湾 | 麻酥糖4309 | [BV1mP4y1h7s9](https://www.bilibili.com/video/BV1mP4y1h7s9) |
-| 狂野西部 | 麻酥糖4309 | [BV1d44y147M9](https://www.bilibili.com/video/BV1d44y147M9) |
-| 遥远未来 | 麻酥糖4309 | [BV1y34y1U7TZ](https://www.bilibili.com/video/BV1y34y1U7TZ) |
-| 黑暗时代 | 麻酥糖4309 | [BV1tb4y1Y7jp](https://www.bilibili.com/video/BV1tb4y1Y7jp) |
-| 巨浪沙滩 | 麻酥糖4309 | [BV17q4y1G7q6](https://www.bilibili.com/video/BV17q4y1G7q6) |
-| 极寒冰窟 | 麻酥糖4309 | [BV15v411u7Ex](https://www.bilibili.com/video/BV15v411u7Ex) |
-| 遗落古城 | 麻酥糖4309 | [BV1VL41137cv](https://www.bilibili.com/video/BV1VL41137cv) |
-| 霓虹魔音 | 麻酥糖4309 | [BV1bv411M7qV](https://www.bilibili.com/video/BV1bv411M7qV) |
-| 侏罗沼泽 | 麻酥糖4309 | [BV1u44y1v7WG](https://www.bilibili.com/video/BV1u44y1v7WG) |
-| 摩登世界（现代时光） | 麻酥糖4309 | [BV15g411N7Vr](https://www.bilibili.com/video/BV15g411N7Vr) |
+| 神秘埃及 | **Voup** | [YouTube](https://youtu.be/qOek31LQl1o) |
+| 海盗港湾 | **Voup** | [YouTube](https://youtu.be/r5HZWnmVJM8) |
+| 狂野西部 | **Voup** | [YouTube](https://youtu.be/CTaxTHJqnlU) |
+| 遥远未来 | **Voup** | [YouTube](https://youtu.be/XBWBBXcz_dE) |
+| 黑暗时代 | **Voup** | [YouTube](https://youtu.be/5brPs_YuMI4) |
+| 巨浪沙滩 | **Voup** | [YouTube](https://youtu.be/VYAFQeVAtsA) |
+| 极寒冰窟 | **Voup** | [YouTube](https://youtu.be/IJi8oW_D8PY) |
+| 遗落古城 | **Voup** | [YouTube](https://youtu.be/NNxCvKxp8ds) |
+| 霓虹魔音 | **Voup** | [YouTube](https://youtu.be/dsGXvhNfc2s) |
+| 侏罗沼泽 | **Voup** | [YouTube](https://youtu.be/9tiywh8cNBo) |
+| 摩登世界（现代时光） | **Voup** | [YouTube](https://youtu.be/DqPm2ZdxPFU) |
 | 天空之城 | **Ericksatto** | [YouTube](https://youtu.be/m8W_y-SKpJk) |
-| 功夫世界（旧版） | 明小博君 | [BV1er421M7Rs](https://www.bilibili.com/video/BV1er421M7Rs) |
+| 功夫世界（旧版） | **明小博君** | [BV1er421M7Rs](https://www.bilibili.com/video/BV1er421M7Rs) |
 
 ### 3. 路灯花支线第 4 天 · 黑夜迷雾
 - 音乐原作者：**JoshingTron**
