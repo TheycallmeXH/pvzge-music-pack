@@ -49,17 +49,15 @@
 
 ## 致谢与音乐来源
 
-衷心感谢以下所有音乐作者、编曲者与 B 站 UP 主的创作与分享！
+衷心感谢以下所有原创音乐作者与项目的创作与分享！
 
-### 1. Zombotany 合集（13 个世界）
-- 合集链接：[BV1Ch411P7nC](https://www.bilibili.com/video/BV1Ch411P7nC)（《植物大战僵尸2 玩家自制音乐 Zombotany （合集）》）
-- 投稿 UP 主：**墨玄离**
-- 原简介注明音源作者：**@Voup**（国际版音源）、**@麻酥糖4309**（站内转载）、**@明小博君**（中文版世界）、**@Dr.高萌酸钾.Studio**（封面）
-- 选用分 P：
-  - P1 神秘埃及、P2 海盗港湾、P3 狂野西部、P4 功夫世界（旧版）、P5 遥远未来、P6 黑暗时代、P8 极寒冰窟、P9 天空之城、P10 遗落古城、P11 霓虹魔音、P12 侏罗沼泽、P19 现代年华、P30 巨浪海滩（新版）
+### 1. Zombotany（13 个世界）
+- 国际版 11 个世界（神秘埃及、海盗港湾、狂野西部、遥远未来、黑暗时代、巨浪沙滩新版、极寒冰窟、遗落古城、霓虹魔音、侏罗沼泽、摩登世界）：**Voup**
+- 功夫世界（旧版）、天空之城：**明小博君**
+- 收录来源：[BV1Ch411P7nC](https://www.bilibili.com/video/BV1Ch411P7nC)
 
 ### 2. Loonboon（13 个世界）
-| 世界 | 投稿 / 转载 UP 主 | 原始链接 |
+| 世界 | 音乐原作者 | 原链接 |
 | :--- | :--- | :--- |
 | 神秘埃及 | 麻酥糖4309 | [BV1Hq4y1o7BH](https://www.bilibili.com/video/BV1Hq4y1o7BH) |
 | 海盗港湾 | 麻酥糖4309 | [BV1mP4y1h7s9](https://www.bilibili.com/video/BV1mP4y1h7s9) |
@@ -72,19 +70,16 @@
 | 霓虹魔音 | 麻酥糖4309 | [BV1bv411M7qV](https://www.bilibili.com/video/BV1bv411M7qV) |
 | 侏罗沼泽 | 麻酥糖4309 | [BV1u44y1v7WG](https://www.bilibili.com/video/BV1u44y1v7WG) |
 | 摩登世界（现代时光） | 麻酥糖4309 | [BV15g411N7Vr](https://www.bilibili.com/video/BV15g411N7Vr) |
-| 天空之城（转载） | mondongo_random | [BV1qp4y137gt](https://www.bilibili.com/video/BV1qp4y137gt) |
-| 功夫世界（P1 旧版） | 明小博君 | [BV1er421M7Rs](https://www.bilibili.com/video/BV1er421M7Rs) |
+| 天空之城 | **Ericksatto** | [YouTube](https://youtu.be/m8W_y-SKpJk) |
+| 功夫世界（旧版） | 明小博君 | [BV1er421M7Rs](https://www.bilibili.com/video/BV1er421M7Rs) |
 
 ### 3. 路灯花支线第 4 天 · 黑夜迷雾
-- 曲名：「转载」【植物大战僵尸2】二代风格浓雾音乐
-- 投稿 / 转载 UP 主：**Dr・糕萌酸钾-Studio**
-- 原始链接：[BV1UQ4y1B7NQ](https://www.bilibili.com/video/BV1UQ4y1B7NQ)
+- 音乐原作者：**JoshingTron**
+- 原链接：[YouTube](https://www.youtube.com/watch?v=yQ-ys9fauLA)
 
-### 4. 现代世界夜晚 / 泳池分波次音乐
-- 曲名：【Ericksatto】植物大战僵尸2返茂版原声带: 现代年华新汇编（黑夜/泳池）
-- 原作者：**Ericksatto**（*Plants vs. Zombies 2: Reflourished OST*）
-- 投稿 / 转载 UP 主：**信息小姐PVZ2返茂B站号**
-- 原始链接：[BV1t7sW6LE7y](https://www.bilibili.com/video/BV1t7sW6LE7y)
+### 4. 现代世界夜晚 / 白天泳池分波次音乐
+- 音乐原作者：**Ericksatto**
+- 所属项目：[Plants vs. Zombies 2: Reflourished](https://reflourished.fandom.com/wiki/Plants_vs._Zombies:_Reflourished_Wiki)（返茂版）
 
 ---
 
