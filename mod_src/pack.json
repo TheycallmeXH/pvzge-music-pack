@@ -1,0 +1,20 @@
+{
+  "uuid": "local.zombotany-gargantuar-music",
+  "name": "Zombotany & Loonboon & 拓展曲包 关卡音乐包",
+  "version": "2.2.5",
+  "author": "Zombotany: BV1Ch411P7nC | Loonboon: 13首 | 浓雾: BV1UQ4y1B7NQ | 现代夜/泳池: BV1t7sW6LE7y",
+  "description": "修复现代夜晚音乐覆盖小游戏（如现代世界配对/记忆/宝石迷阵）的问题：将世界独特小游戏（Loonboon）优先级提升到现代夜晚/泳池分波次音乐之前。",
+  "gameVersion": "0.16.15",
+  "packFormatVersion": 1,
+  "apiVersion": 2,
+  "gpNextVersion": ">=1.5.5 <1.6.0",
+  "requiredGpNextFeatures": [
+    "experimental.jsModding"
+  ],
+  "js": {
+    "entry": "scripts/main.js",
+    "reloadable": true,
+    "setupTimeoutMs": 30000,
+    "cleanupTimeoutMs": 10000
+  }
+}

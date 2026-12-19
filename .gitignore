@@ -1,0 +1,11 @@
+# Local raw downloads and temporary files
+raw_audio/
+raw_loonboon/
+raw_special/
+raw_modern_variants/
+*.tmp
+*.m4s
+*.log
+
+# Release archive is uploaded to GitHub Releases instead of git history
+*.zip
