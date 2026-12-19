@@ -1,9 +1,9 @@
 {
   "uuid": "local.zombotany-gargantuar-music",
   "name": "Zombotany & Loonboon & 拓展曲包 关卡音乐包",
-  "version": "2.2.5",
-  "author": "Zombotany: BV1Ch411P7nC | Loonboon: 13首 | 浓雾: BV1UQ4y1B7NQ | 现代夜/泳池: BV1t7sW6LE7y",
-  "description": "修复现代夜晚音乐覆盖小游戏（如现代世界配对/记忆/宝石迷阵）的问题：将世界独特小游戏（Loonboon）优先级提升到现代夜晚/泳池分波次音乐之前。",
+  "version": "2.2.6",
+  "author": "Zombotany: BV1Ch411P7nC | Loonboon: Voup/Ericksatto/明小博君 | 浓雾: JoshingTron | 现代夜/泳池: Ericksatto (Reflourished)",
+  "description": "修复自定义 BGM 关卡没有失败/胜利结算音效的问题：检测到 lose/win/scream/defeat/victory/award 等音频时立即停止自定义曲并放行原生音效。",
   "gameVersion": "0.16.15",
   "packFormatVersion": 1,
   "apiVersion": 2,

@@ -867,9 +867,39 @@ function createLoopPlayer(cacheId, buffer, gainValue, rateValue, opts = {}) {
       });
     }
 
+    function isOutcomeAudioCall(methodName, args, manager) {
+      const candidates = [];
+      for (const a of args) {
+        if (typeof a === 'string') candidates.push(a);
+      }
+      if (methodName === 'playBGM' && args[0] != null) {
+        const entry = manager?.BackgroundMusic?.[args[0]];
+        if (entry) {
+          if (typeof entry.AudioName === 'string') candidates.push(entry.AudioName);
+          if (typeof entry.name === 'string') candidates.push(entry.name);
+          if (typeof entry.tauri === 'string') candidates.push(entry.tauri);
+        }
+      }
+      const text = candidates.join(' ').toLowerCase();
+      return /lose|lost|defeat|scream|ate.?brain|gameover|game.?over|win|won|victory|award|reward|ending/.test(text);
+    }
+
     for (const methodName of ['playBGM', 'switchMusic', 'switchMusicSort', 'switchWorldMusic', 'changeLoopPlayer']) {
       if (typeof Manager.prototype[methodName] === 'function') {
         wrap(Manager.prototype, methodName, ({ thisArg, args, callNext }) => {
+          // 优先放行失败/胜利/结算等音效与过场曲，避免被自定义循环 BGM 吞掉
+          if ((levelOverrideActive || activeLevelEntry || activeModernVariant) &&
+              isOutcomeAudioCall(methodName, args, thisArg)) {
+            ctx.log.info(`[MusicPack] 检测到结算/胜负音频 ${methodName}(${String(args[0])})，立即放行原生音效`);
+            pendingSpecialAfterCYS = null;
+            activeModernVariant = null;
+            activeModernPhase = null;
+            activeIsConveyor = false;
+            activeLevelEntry = null;
+            stopLevelMusic(false);
+            return callNext(...args);
+          }
+
           // 现代夜晚 / 现代泳池分波次切曲拦截（同时覆盖 switchMusic / switchMusicSort / playBGM）
           if (enableModernVariants && activeModernVariant && !inModernVariantPassThrough &&
               (methodName === 'switchMusic' || methodName === 'switchMusicSort' || methodName === 'playBGM')) {
@@ -962,7 +992,7 @@ function createLoopPlayer(cacheId, buffer, gainValue, rateValue, opts = {}) {
         activeIsConveyor = false;
         activeLevelEntry = null;
         activeLevelReason = `离开/结束 (${phase})`;
-        stopLevelMusic(true);
+        stopLevelMusic(phase === 'outside');
       }
     });
     if (typeof unwatchState === 'function') disposers.push(unwatchState);
@@ -1146,7 +1176,7 @@ function createLoopPlayer(cacheId, buffer, gainValue, rateValue, opts = {}) {
       ],
     });
 
-    ctx.log.info('Zombotany & Loonboon & 拓展曲包 2.2.5 已加载（小游戏 Loonboon 优先于现代夜晚/泳池音乐）。');
+    ctx.log.info('Zombotany & Loonboon & 拓展曲包 2.2.6 已加载（已修复失败/胜利音效被拦截的问题）。');
 
     return async () => {
       active = false;
