@@ -1,9 +1,9 @@
 {
   "uuid": "local.zombotany-gargantuar-music",
   "name": "Zombotany & Loonboon & 拓展曲包 关卡音乐包",
-  "version": "2.2.6",
-  "author": "Zombotany: BV1Ch411P7nC | Loonboon: Voup/Ericksatto/明小博君 | 浓雾: JoshingTron | 现代夜/泳池: Ericksatto (Reflourished)",
-  "description": "修复自定义 BGM 关卡没有失败/胜利结算音效的问题：检测到 lose/win/scream/defeat/victory/award 等音频时立即停止自定义曲并放行原生音效。",
+  "version": "2.2.7",
+  "author": "Zombotany: Voup/明小博君/HarK如沐春风的笑azY | Loonboon: Voup/Ericksatto/明小博君 | 浓雾: JoshingTron | 现代夜/泳池: Ericksatto (Reflourished)",
+  "description": "天空之城/云端堡垒 Zombotany 替换为 HarK如沐春风的笑azY 的 Remade 版本（BV16h4y1P7Ad），已统一响度至 -14.5 dB。",
   "gameVersion": "0.16.15",
   "packFormatVersion": 1,
   "apiVersion": 2,

@@ -1176,7 +1176,7 @@ function createLoopPlayer(cacheId, buffer, gainValue, rateValue, opts = {}) {
       ],
     });
 
-    ctx.log.info('Zombotany & Loonboon & 拓展曲包 2.2.6 已加载（已修复失败/胜利音效被拦截的问题）。');
+    ctx.log.info('Zombotany & Loonboon & 拓展曲包 2.2.7 已加载（天空之城/云端堡垒 Zombotany 已替换为 BV16h4y1P7Ad）。');
 
     return async () => {
       active = false;

@@ -53,8 +53,9 @@
 
 ### 1. Zombotany（13 个世界）
 - 国际版 11 个世界（神秘埃及、海盗港湾、狂野西部、遥远未来、黑暗时代、巨浪沙滩新版、极寒冰窟、遗落古城、霓虹魔音、侏罗沼泽、摩登世界）：**Voup**
-- 功夫世界（旧版）、天空之城：**明小博君**
-- 收录来源：[BV1Ch411P7nC](https://www.bilibili.com/video/BV1Ch411P7nC)
+- 功夫世界（旧版）：**明小博君**
+- 天空之城 / 云端堡垒：**HarK如沐春风的笑azY** — [BV16h4y1P7Ad](https://www.bilibili.com/video/BV16h4y1P7Ad)
+- 合集来源：[BV1Ch411P7nC](https://www.bilibili.com/video/BV1Ch411P7nC)
 
 ### 2. Loonboon（13 个世界）
 | 世界 | 音乐原作者 | 原链接 |
