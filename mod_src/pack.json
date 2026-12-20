@@ -1,9 +1,9 @@
 {
   "uuid": "local.zombotany-gargantuar-music",
   "name": "Zombotany & Loonboon & 拓展曲包 关卡音乐包",
-  "version": "2.2.8",
+  "version": "2.2.9",
   "author": "Zombotany: Voup/明小博君/HarK如沐春风的笑azY | Loonboon: Voup/Ericksatto/明小博君 | 浓雾: JoshingTron | 现代夜/泳池: Ericksatto (Reflourished)",
-  "description": "补全 6 种泳池场地识别：Pool / Pool Watery / Pool Wide 使用泳池白天音乐组，Pool Night / Pool Night Watery / Pool Night Wide 使用夜晚音乐组（优先于白天泳池匹配）。",
+  "description": "优化切歌平滑度：曲目切换改为 600ms 淡出 + 350ms 淡入交叉过渡，选卡 Intro（night_intro）在开战时不再被强行截断，会完整播完一遍后无缝衔接第一波 BGM。",
   "gameVersion": "0.16.15",
   "packFormatVersion": 1,
   "apiVersion": 2,

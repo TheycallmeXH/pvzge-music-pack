@@ -514,9 +514,15 @@ function isConveyorLevel(levelControllerInstance) {
 
 function createLoopPlayer(cacheId, buffer, gainValue, rateValue, opts = {}) {
       const loop = opts.loop !== false;
-      const onEnded = typeof opts.onEnded === 'function' ? opts.onEnded : null;
+      const fadeInMs = Number(opts.fadeInMs) > 0 ? Number(opts.fadeInMs) : 0;
       const gain = audioContext.createGain();
-      gain.gain.setValueAtTime(gainValue, audioContext.currentTime);
+      const now0 = audioContext.currentTime;
+      if (fadeInMs > 0) {
+        gain.gain.setValueAtTime(0, now0);
+        gain.gain.linearRampToValueAtTime(gainValue, now0 + fadeInMs / 1000);
+      } else {
+        gain.gain.setValueAtTime(gainValue, now0);
+      }
       gain.connect(audioContext.destination);
 
       const source = audioContext.createBufferSource();
@@ -526,7 +532,7 @@ function createLoopPlayer(cacheId, buffer, gainValue, rateValue, opts = {}) {
         source.loopStart = 0;
         source.loopEnd = buffer.duration;
       }
-      source.playbackRate.setValueAtTime(rateValue, audioContext.currentTime);
+      source.playbackRate.setValueAtTime(rateValue, now0);
       source.connect(gain);
 
       const session = {
@@ -535,11 +541,30 @@ function createLoopPlayer(cacheId, buffer, gainValue, rateValue, opts = {}) {
         gain,
         buffer,
         loop,
+        onEnded: typeof opts.onEnded === 'function' ? opts.onEnded : null,
         stopped: false,
         paused: false,
         offset: 0,
-        startedAt: audioContext.currentTime,
+        startedAt: now0,
         rate: rateValue,
+        finishCurrentThen(callback) {
+          if (this.stopped) return false;
+          this.onEnded = typeof callback === 'function' ? callback : null;
+          this.loop = false;
+          try {
+            this.source.loop = false;
+            this.source.onended = () => {
+              if (!this.stopped && !this.paused && this.onEnded) {
+                const fn = this.onEnded;
+                this.onEnded = null;
+                fn();
+              }
+            };
+          } catch {
+            return false;
+          }
+          return true;
+        },
         pause() {
           if (this.stopped || this.paused) return;
           const elapsed = this.offset + (audioContext.currentTime - this.startedAt) * this.rate;
@@ -560,9 +585,13 @@ function createLoopPlayer(cacheId, buffer, gainValue, rateValue, opts = {}) {
           }
           next.playbackRate.setValueAtTime(this.rate, audioContext.currentTime);
           next.connect(this.gain);
-          if (!this.loop && onEnded) {
+          if (!this.loop && this.onEnded) {
             next.onended = () => {
-              if (!this.stopped && !this.paused) onEnded();
+              if (!this.stopped && !this.paused && this.onEnded) {
+                const fn = this.onEnded;
+                this.onEnded = null;
+                fn();
+              }
             };
           }
           this.source = next;
@@ -605,9 +634,13 @@ function createLoopPlayer(cacheId, buffer, gainValue, rateValue, opts = {}) {
         },
       };
 
-      if (!loop && onEnded) {
+      if (!loop && session.onEnded) {
         source.onended = () => {
-          if (!session.stopped && !session.paused) onEnded();
+          if (!session.stopped && !session.paused && session.onEnded) {
+            const fn = session.onEnded;
+            session.onEnded = null;
+            fn();
+          }
         };
       }
       source.start(0, 0);
@@ -621,10 +654,10 @@ function createLoopPlayer(cacheId, buffer, gainValue, rateValue, opts = {}) {
       }
     }
 
-    function stopLevelMusic(fade = true) {
+    function stopLevelMusic(fade = true, fadeMs = 600) {
       levelOverrideActive = false;
       if (currentSession) {
-        currentSession.stop(fade ? 400 : 0);
+        currentSession.stop(fade ? fadeMs : 0);
         currentSession = null;
       }
     }
@@ -634,7 +667,7 @@ function createLoopPlayer(cacheId, buffer, gainValue, rateValue, opts = {}) {
       stopLevelMusic(fade);
     }
 
-    async function startLevelEntry(entry, manager) {
+    async function startLevelEntry(entry, manager, transitionOpts = {}) {
       if (!active || !entry) return;
       const cacheId = `${entry.kind}:${entry.track.key}`;
       if (currentSession && !currentSession.stopped && currentSession.cacheId === cacheId) {
@@ -644,7 +677,9 @@ function createLoopPlayer(cacheId, buffer, gainValue, rateValue, opts = {}) {
         return;
       }
       stopPreview();
-      stopLevelMusic(false);
+      const fadeOutMs = Number.isFinite(transitionOpts.fadeOutMs) ? transitionOpts.fadeOutMs : 600;
+      const fadeInMs = Number.isFinite(transitionOpts.fadeInMs) ? transitionOpts.fadeInMs : 350;
+      stopLevelMusic(fadeOutMs > 0, fadeOutMs);
       levelOverrideActive = true;
       const targetToken = `${lastLevelKey}:${cacheId}:${Date.now()}`;
       currentStartToken = targetToken;
@@ -653,13 +688,14 @@ function createLoopPlayer(cacheId, buffer, gainValue, rateValue, opts = {}) {
         const buffer = await loadBuffer(entry.kind, entry.track.key);
         if (!active || currentStartToken !== targetToken) return;
         try {
-          if (manager?.currentTauriAudio?.fadeOut) await manager.currentTauriAudio.fadeOut(150);
+          if (manager?.currentTauriAudio?.fadeOut) await manager.currentTauriAudio.fadeOut(400);
           else if (manager?.currentTauriAudio?.stop) await manager.currentTauriAudio.stop();
         } catch {}
         if (!active || currentStartToken !== targetToken) return;
         currentSession = createLoopPlayer(cacheId, buffer, nativeMusicGain(), nativeRate(manager), {
           loop: entry.loop !== false,
           onEnded: entry.onEnded,
+          fadeInMs,
         });
         const kindTag = entry.kind === 'loonboon' ? 'Loonboon' : entry.kind === 'special' ? 'Special' : entry.kind === 'modern-variant' ? '现代变体' : 'Zombotany';
         ctx.log.info(`[MusicPack] ${entry.loop === false ? '单遍播放' : '单曲循环'}开始: [${kindTag}] ${entry.track.label} (${activeLevelReason})`);
@@ -779,9 +815,28 @@ function createLoopPlayer(cacheId, buffer, gainValue, rateValue, opts = {}) {
       disposers.push(dispose);
     }
 
-    function handleModernVariantPhase(variant, phase, manager) {
+    function handleModernVariantPhase(variant, phase, manager, fromIntroEnd = false) {
       const cfg = MODERN_VARIANT_TRACKS[variant];
       if (!cfg) return false;
+
+      // 如果选卡 Intro (night_intro) 正在播放且即将进入 stage1，
+      // 等它完整播完当前一遍后再无缝衔接第一波，不强行截断！
+      if (!fromIntroEnd && phase === 'stage1' &&
+          activeLevelEntry?.track?.key === 'night_intro' &&
+          currentSession && !currentSession.stopped) {
+        const queued = currentSession.finishCurrentThen(() => {
+          if (active && activeModernVariant === variant) {
+            handleModernVariantPhase(variant, 'stage1', manager, true);
+          }
+        });
+        if (queued) {
+          activeModernPhase = 'stage1';
+          activeLevelReason = `${cfg.label} · 等待选卡 Intro 完整播完后衔接第一波`;
+          ctx.log.info('[MusicPack] 等待 night_intro 完整播完后再衔接 night_stage1');
+          return true;
+        }
+      }
+
       activeModernPhase = phase;
       const track = cfg.phases[phase];
       if (track) {
@@ -792,19 +847,19 @@ function createLoopPlayer(cacheId, buffer, gainValue, rateValue, opts = {}) {
           loop: !playOnce,
           onEnded: playOnce ? () => {
             if (active && activeModernVariant === variant && activeLevelEntry?.track?.key === track.key) {
-              handleModernVariantPhase(variant, 'stage1', manager);
+              handleModernVariantPhase(variant, 'stage1', manager, true);
             }
           } : undefined,
         };
         activeLevelEntry = entry;
         activeLevelReason = `${cfg.label} · ${track.label}${playOnce ? ' (传送带单遍)' : ''}`;
-        startLevelEntry(entry, manager);
+        startLevelEntry(entry, manager, fromIntroEnd ? { fadeOutMs: 0, fadeInMs: 120 } : { fadeOutMs: 600, fadeInMs: 350 });
         return true; // 已由自定义音轨接管
       }
       // null 表示本波次交回原版现代世界 BGM
       activeLevelEntry = null;
       activeLevelReason = `${cfg.label} · ${phase} (原生现代世界)`;
-      stopLevelMusic(true);
+      stopLevelMusic(true, 600);
       return false;
     }
 
@@ -1180,7 +1235,7 @@ function createLoopPlayer(cacheId, buffer, gainValue, rateValue, opts = {}) {
       ],
     });
 
-    ctx.log.info('Zombotany & Loonboon & 拓展曲包 2.2.8 已加载（Pool/Watery/Wide 走白天泳池，Pool Night/Watery/Wide 走夜晚泳池）。');
+    ctx.log.info('Zombotany & Loonboon & 拓展曲包 2.2.9 已加载（已启用平滑交叉淡入淡出与选卡 Intro 完整衔接）。');
 
     return async () => {
       active = false;
