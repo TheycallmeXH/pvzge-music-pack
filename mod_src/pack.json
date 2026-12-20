@@ -1,9 +1,9 @@
 {
   "uuid": "local.zombotany-gargantuar-music",
   "name": "Zombotany & Loonboon & 拓展曲包 关卡音乐包",
-  "version": "2.2.7",
+  "version": "2.2.8",
   "author": "Zombotany: Voup/明小博君/HarK如沐春风的笑azY | Loonboon: Voup/Ericksatto/明小博君 | 浓雾: JoshingTron | 现代夜/泳池: Ericksatto (Reflourished)",
-  "description": "天空之城/云端堡垒 Zombotany 替换为 HarK如沐春风的笑azY 的 Remade 版本（BV16h4y1P7Ad），已统一响度至 -14.5 dB。",
+  "description": "补全 6 种泳池场地识别：Pool / Pool Watery / Pool Wide 使用泳池白天音乐组，Pool Night / Pool Night Watery / Pool Night Wide 使用夜晚音乐组（优先于白天泳池匹配）。",
   "gameVersion": "0.16.15",
   "packFormatVersion": 1,
   "apiVersion": 2,

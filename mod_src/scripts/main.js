@@ -152,15 +152,19 @@ function detectModernVariant(levelControllerInstance, levelId, FrontYard) {
   const lawnName = String(FrontYard?.CurrentLawn?.Name || FrontYard?.CurrentLawn?.name || FrontYard?.CurrentLawnProps?.Name || '');
   const nameText = String(def?.Name || '');
   const descText = String(def?.Description || '');
-  const blob = `${stageModule} ${lawnName} ${levelId || ''} ${nameText} ${descText}`;
+  const stageOrLawn = `${stageModule} ${lawnName}`;
+  const blob = `${stageOrLawn} ${levelId || ''} ${nameText} ${descText}`;
 
-  // 现代白天泳池（预留识别逻辑，待实装即可生效）
-  if (/modern.{0,12}pool|pool.{0,12}modern|modernpool|现代.{0,4}泳池/i.test(blob)) {
-    return 'pool';
-  }
-  // 现代夜晚
-  if (/modern.{0,12}night|night.{0,12}modern|modernnight|现代.{0,4}(夜|黑夜)/i.test(blob)) {
+  // 1) 夜晚泳池 & 现代夜晚（必须优先于白天泳池判定）
+  // 匹配: Pool Night / Pool Night Watery / Pool Night Wide / PoolNight* / ModernNight*
+  if (/pool\s*(_|-)?\s*night(\s*(_|-)?\s*(watery|wide))?|modern.{0,12}night|night.{0,12}modern|modernnight|现代.{0,4}(夜|黑夜)/i.test(blob)) {
     return 'night';
+  }
+  // 2) 白天泳池
+  // 匹配: Pool / Pool Watery / Pool Wide / PoolStage / PoolWatery* / PoolWide* / ModernPool*
+  if (/(^|[\s_\-\/(])pool(\s*(_|-)?\s*(watery|wide))?(stage)?($|[\s_\-\/)@])/i.test(stageOrLawn) ||
+      /poolwatery|poolwide|poolstage|modern.{0,12}pool|pool.{0,12}modern|modernpool|现代.{0,4}泳池/i.test(blob)) {
+    return 'pool';
   }
   return null;
 }
@@ -1176,7 +1180,7 @@ function createLoopPlayer(cacheId, buffer, gainValue, rateValue, opts = {}) {
       ],
     });
 
-    ctx.log.info('Zombotany & Loonboon & 拓展曲包 2.2.7 已加载（天空之城/云端堡垒 Zombotany 已替换为 BV16h4y1P7Ad）。');
+    ctx.log.info('Zombotany & Loonboon & 拓展曲包 2.2.8 已加载（Pool/Watery/Wide 走白天泳池，Pool Night/Watery/Wide 走夜晚泳池）。');
 
     return async () => {
       active = false;
